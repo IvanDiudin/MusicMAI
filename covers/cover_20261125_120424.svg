@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1320"/>
+      <stop offset="100%" stop-color="#1c2541"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#3a506b" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#0b1320" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="24" fill="url(#sky)"/>
+  <rect width="512" height="512" rx="24" fill="url(#aura)"/>
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+    <line x1="64" y1="24" x2="64" y2="488"/>
+    <line x1="24" y1="64" x2="488" y2="64"/>
+    <line x1="128" y1="24" x2="128" y2="488"/>
+    <line x1="24" y1="128" x2="488" y2="128"/>
+    <line x1="192" y1="24" x2="192" y2="488"/>
+    <line x1="24" y1="192" x2="488" y2="192"/>
+    <line x1="256" y1="24" x2="256" y2="488"/>
+    <line x1="24" y1="256" x2="488" y2="256"/>
+    <line x1="320" y1="24" x2="320" y2="488"/>
+    <line x1="24" y1="320" x2="488" y2="320"/>
+    <line x1="384" y1="24" x2="384" y2="488"/>
+    <line x1="24" y1="384" x2="488" y2="384"/>
+    <line x1="448" y1="24" x2="448" y2="488"/>
+    <line x1="24" y1="448" x2="488" y2="448"/>
+  </g>
+  <circle cx="347" cy="102" r="47" fill="#5bc0be" fill-opacity="0.22" filter="url(#blurSoft)"/>
+  <circle cx="213" cy="143" r="67" fill="#5bc0be" fill-opacity="0.18" filter="url(#blurSoft)"/>
+  <circle cx="314" cy="194" r="84" fill="#5bc0be" fill-opacity="0.23" filter="url(#blurSoft)"/>
+  <polyline fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.2" points="44,212.7 56,219.6 68,225.0 80,228.6 92,230.0 104,229.1 116,226.1 128,221.1 140,214.5 152,206.8 164,198.5 176,190.3 188,182.7 200,176.2 212,171.4 224,168.7 236,168.1 248,169.7 260,173.5 272,179.1 284,186.2 296,194.2 308,202.5 320,210.6 332,217.9 344,223.7 356,227.8 368,229.8 380,229.6 392,227.1 404,222.7 416,216.5 428,209.0 440,200.8 452,192.5 464,184.6"/>
+  <polyline fill="none" stroke="#5bc0be" stroke-opacity="0.3" stroke-width="1.2" points="44,199.0 56,199.7 68,201.9 80,205.3 92,209.6 104,214.5 116,219.7 128,224.6 140,228.9 152,232.2 164,234.3 176,235.0 188,234.2 200,232.0 212,228.6 224,224.2 236,219.2 248,214.1 260,209.2 272,204.9 284,201.6 296,199.6 308,199.0 320,199.9 332,202.1 344,205.6 356,210.0 368,215.0 380,220.1 392,225.0 404,229.3 416,232.5 428,234.4 440,235.0 452,234.1 464,231.7"/>
+  <polyline fill="none" stroke="#5bc0be" stroke-opacity="0.85" stroke-width="2.5" points="44,249.2 56,246.6 68,243.5 80,240.1 92,236.5 104,232.9 116,229.3 128,226.0 140,222.9 152,220.4 164,218.3 176,216.9 188,216.1 200,216.1 212,216.7 224,218.0 236,219.9 248,222.4 260,225.3 272,228.6 284,232.2 296,235.8 308,239.4 320,242.9 332,246.0 344,248.8 356,251.0 368,252.7 380,253.7 392,254.0 404,253.6 416,252.6 428,250.9 440,248.6 452,245.8 464,242.6"/>
+  <polyline fill="none" stroke="#ffffff" stroke-opacity="0.46" stroke-width="1.2" points="44,236.8 56,245.2 68,254.3 80,263.3 92,271.5 104,278.1 116,282.7 128,284.9 140,284.4 152,281.4 164,276.1 176,268.9 188,260.3 200,251.2 212,242.3 224,234.2 236,227.6 248,223.1 260,221.1 272,221.7 284,224.8 296,230.2 308,237.5 320,246.1 332,255.2 344,264.1 356,272.2 368,278.6 380,283.0 392,284.9 404,284.2 416,281.0 428,275.5 440,268.1 452,259.5 464,250.4"/>
+  <polyline fill="none" stroke="#ffffff" stroke-opacity="0.54" stroke-width="1.2" points="44,271.6 56,277.6 68,283.1 80,287.7 92,291.0 104,292.7 116,292.8 128,291.2 140,288.1 152,283.6 164,278.1 176,272.1 188,266.1 200,260.4 212,255.5 224,251.8 236,249.6 248,249.0 260,250.2 272,252.9 284,257.0 296,262.2 308,268.1 320,274.2 332,280.1 344,285.2 356,289.3 368,292.0 380,293.0 392,292.3 404,290.0 416,286.3 428,281.3 440,275.6 452,269.5 464,263.5"/>
+  <circle cx="351" cy="298" r="2.6" fill="#ffffff" fill-opacity="0.48"/>
+  <circle cx="399" cy="102" r="2.5" fill="#ffffff" fill-opacity="0.36"/>
+  <circle cx="156" cy="190" r="1.4" fill="#ffffff" fill-opacity="0.17"/>
+  <circle cx="326" cy="277" r="2.3" fill="#ffffff" fill-opacity="0.53"/>
+  <circle cx="71" cy="265" r="1.1" fill="#ffffff" fill-opacity="0.19"/>
+  <circle cx="416" cy="278" r="1.4" fill="#ffffff" fill-opacity="0.36"/>
+  <circle cx="358" cy="226" r="1.7" fill="#ffffff" fill-opacity="0.34"/>
+  <circle cx="440" cy="287" r="1.5" fill="#ffffff" fill-opacity="0.16"/>
+  <circle cx="423" cy="76" r="2.0" fill="#ffffff" fill-opacity="0.17"/>
+  <circle cx="197" cy="75" r="1.4" fill="#ffffff" fill-opacity="0.44"/>
+  <circle cx="166" cy="133" r="1.8" fill="#ffffff" fill-opacity="0.31"/>
+  <circle cx="438" cy="284" r="2.2" fill="#ffffff" fill-opacity="0.54"/>
+  <circle cx="361" cy="125" r="2.4" fill="#ffffff" fill-opacity="0.26"/>
+  <circle cx="292" cy="233" r="2.2" fill="#ffffff" fill-opacity="0.2"/>
+  <circle cx="313" cy="81" r="2.4" fill="#ffffff" fill-opacity="0.51"/>
+  <circle cx="49" cy="163" r="2.3" fill="#ffffff" fill-opacity="0.5"/>
+  <circle cx="317" cy="47" r="1.4" fill="#ffffff" fill-opacity="0.52"/>
+  <circle cx="197" cy="104" r="1.3" fill="#ffffff" fill-opacity="0.32"/>
+  <circle cx="216" cy="276" r="2.0" fill="#ffffff" fill-opacity="0.39"/>
+  <circle cx="197" cy="99" r="1.7" fill="#ffffff" fill-opacity="0.41"/>
+  <circle cx="264" cy="125" r="1.3" fill="#ffffff" fill-opacity="0.28"/>
+  <circle cx="282" cy="112" r="1.5" fill="#ffffff" fill-opacity="0.47"/>
+  <circle cx="271" cy="116" r="2.0" fill="#ffffff" fill-opacity="0.38"/>
+  <circle cx="70" cy="260" r="1.7" fill="#ffffff" fill-opacity="0.35"/>
+  <circle cx="104" cy="52" r="2.4" fill="#ffffff" fill-opacity="0.17"/>
+  <circle cx="92" cy="74" r="1.9" fill="#ffffff" fill-opacity="0.54"/>
+  <circle cx="350" cy="163" r="1.4" fill="#ffffff" fill-opacity="0.36"/>
+  <circle cx="270" cy="228" r="1.8" fill="#ffffff" fill-opacity="0.27"/>
+  <rect x="28" y="28" width="456" height="456" rx="18" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.2"/>
+  <text x="44" y="64" fill="#5bc0be" font-family="monospace, sans-serif" font-size="13" letter-spacing="2">MUSICMAI // WAVE</text>
+  <text x="44" y="342" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="700">ночь, фокус и дорога</text>
+  <text x="44" y="378" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="700">под спокойный ритм</text>
+  <text x="44" y="424" fill="#ffffff" fill-opacity="0.78" font-family="sans-serif" font-size="15">ДОЖДЬ — ночь · фокус · дорога</text>
+  <text x="44" y="452" fill="#5bc0be" fill-opacity="0.9" font-family="monospace, sans-serif" font-size="13">TOP PICK: Ночной троллейбус</text>
+</svg>

@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MusicMAI — волна, которая понимает момент · концепт для Яндекс Музыки</title>
+<style>
+:root{--bg:#101012;--card:#1a1a1e;--card2:#222228;--line:#2d2d34;--ink:#f4f4f5;--mut:#9b9ba6;--ac:#ffdb4d;--ac-ink:#1c1600;--hot:#ff6b5a;--ok:#6ee7a8}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.top{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 0}
+.brand{font-size:22px;font-weight:800;letter-spacing:.3px}.brand b{color:var(--ac)}
+.brand small{display:block;font-size:12px;font-weight:500;color:var(--mut);letter-spacing:0}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:transparent;border:1px solid transparent;color:var(--mut);padding:8px 14px;border-radius:999px;font:inherit;cursor:pointer}
+nav button:hover{color:var(--ink)}nav button[aria-selected=true]{background:var(--ac);color:var(--ac-ink);font-weight:700}
+.hero{padding:18px 0 26px}.hero h1{margin:0 0 8px;font-size:clamp(28px,4.6vw,46px);line-height:1.1}.hero h1 span{color:var(--ac)}
+.hero p{margin:0;max-width:760px;color:var(--mut);font-size:17px}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.steps div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px}.steps b{color:var(--ac);margin-right:6px}
+.grid{display:grid;gap:20px}@media(min-width:960px){.grid.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+h2{margin:0 0 6px;font-size:22px}h3{margin:22px 0 8px;font-size:15px;color:var(--ac);font-weight:700}
+.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
+label{display:block;margin:12px 0 4px;color:var(--mut);font-size:13px}
+textarea,input[type=text],select{width:100%;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit}
+textarea{min-height:88px;resize:vertical}
+input[type=file]{color:var(--mut);max-width:100%}
+button{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--ac)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.primary{background:var(--ac);color:var(--ac-ink);border-color:var(--ac);font-weight:700;width:100%;padding:13px;margin-top:16px}
+button.small{padding:5px 10px;font-size:13px;border-radius:999px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.row>input[type=text],.row>select{flex:1 1 150px;width:auto}
+.hint{color:var(--mut);font-size:13px;margin:6px 0 0}.err{color:var(--hot);min-height:1.3em;margin:10px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--mut)}
+.chip.mine{background:var(--ac);color:var(--ac-ink);border-color:var(--ac);font-weight:700}
+.sep{border:0;border-top:1px solid var(--line);margin:22px 0}
+details{margin:12px 0;color:var(--mut)}summary{cursor:pointer;color:var(--ink)}
+#drop{border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--mut)}#drop.over{border-color:var(--ac);background:var(--card2)}
+.cardlist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.item .n,.item .pl{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:var(--card);color:var(--ac);border:1px solid var(--line)}
+.item .pl{cursor:pointer;font-size:18px}.item .pl:hover{background:var(--ac);color:var(--ac-ink)}
+.item .t{font-weight:700;overflow-wrap:anywhere}.item .a{color:var(--mut);font-size:14px}
+.item .why{color:var(--ink);font-size:13px;margin-top:6px;opacity:.85}.item .why b{color:var(--ac)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tune{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.tune select{flex:1 1 130px;width:auto;padding:6px 8px;font-size:13px}
+.cover{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;margin-bottom:6px}.cover img{width:170px;height:170px;border-radius:18px;background:var(--card2)}.cover>div{flex:1 1 220px}
+.cover input{font-size:22px;font-weight:800;background:transparent;border-color:transparent;padding:4px 6px}.cover input:hover,.cover input:focus{border-color:var(--line)}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+#chat{max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.msg{padding:9px 13px;border-radius:14px;max-width:92%;font-size:15px;white-space:pre-wrap}.me{background:var(--card2);align-self:flex-end}.bot{background:#2a2410;border:1px solid #4a3f10;align-self:flex-start}
+.trace{margin:10px 0 0;padding-left:18px;font-size:14px}.trace li{margin:4px 0}.trace b{color:var(--ac)}
+.saved .thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;background:var(--card)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filters>*{flex:1 1 180px;width:auto}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:14px 0}.flow div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;flex:1 1 130px}
+.flow div b{display:block;color:var(--ac)}.flow i{align-self:center;color:var(--mut);font-style:normal}
+.agents{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:12px}.agents div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.agents b{color:var(--ac)}.agents p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+#mediaOut canvas{max-width:100%;border-radius:12px;margin-top:8px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#18181cee;border-top:1px solid var(--line);padding:10px 20px;display:flex;gap:14px;align-items:center;backdrop-filter:blur(8px)}
+#bar span{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}#bar audio{flex:1;min-width:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <div class="brand">Music<b>MAI</b><small>концепт-функция для Яндекс Музыки</small></div>
+  <nav role="tablist" aria-label="Разделы">
+    <button role="tab" data-tab="wave" aria-selected="true">Волна</button>
+    <button role="tab" data-tab="mine" aria-selected="false">Моя музыка</button>
+    <button role="tab" data-tab="catalog" aria-selected="false">Каталог</button>
+    <button role="tab" data-tab="saved" aria-selected="false">Сохранённое</button>
+    <button role="tab" data-tab="how" aria-selected="false">Как это работает</button>
+  </nav>
+</div>
+
+<div class="hero" id="hero">
+  <h1>Волна, которая <span>понимает ваш момент</span></h1>
+  <p>Ассистент для Яндекс Музыки: подбирает треки из каталога сервиса по подписке и из вашей собственной музыки — по описанию момента, погоде, фото или похожему треку — и объясняет, почему выбрал каждый.</p>
+  <div class="steps"><div><b>1</b>Опишите момент или выберите трек</div><div><b>2</b>Получите подборку с объяснениями</div><div><b>3</b>Докрутите в диалоге и сохраните</div></div>
+  <div class="row" style="margin-top:18px">
+    <button id="weatherWave" class="primary" style="width:auto;margin:0" type="button">🌦 Моя волна по погоде</button>
+    <label style="margin:0;display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" id="watch"> Следить за погодой</label>
+  </div>
+  <p class="hint" id="wwInfo" aria-live="polite"></p>
+  <div class="panel" id="weatherBanner" hidden style="margin-top:10px;padding:12px 16px"><span id="wbText"></span> <button id="wbBtn" class="small" type="button">Обновить волну</button></div>
+</div>
+
+<main>
+<!-- ============ ВОЛНА ============ -->
+<section id="tab-wave" class="grid two">
+  <div class="panel" aria-labelledby="h-ctx">
+    <h2 id="h-ctx">Опишите момент</h2>
+    <p class="sub">Словами, погодой, фото — как удобно.</p>
+    <label for="q">Что происходит и какое нужно настроение</label>
+    <textarea id="q" maxlength="300" placeholder="Например: еду ночью домой под дождём, нужен спокойный ровный ритм, без хип-хопа"></textarea>
+    <div class="chips" id="examples"></div>
+
+    <h3>Погода</h3>
+    <div class="row">
+      <select id="weather" aria-label="Погода"><option value="">не задана</option><option>дождь</option><option>ясно</option><option>пасмурно</option><option>ночь</option><option>туман</option><option>снег</option><option>ветер</option></select>
+      <button id="geo" type="button">📍 Определить</button>
+    </div>
+    <div class="row"><input type="text" id="city" placeholder="или город: Москва" aria-label="Город" maxlength="80"><button id="cityBtn" type="button">Найти</button></div>
+    <p id="weatherInfo" class="hint" aria-live="polite"></p>
+
+    <details><summary>Добавить фото или видео</summary>
+      <input type="file" id="media" accept="image/*,video/*" aria-label="Фото или видео">
+      <div id="mediaOut" aria-live="polite"></div>
+      <label for="mediaText">Или опишите сцену словами</label>
+      <input type="text" id="mediaText" maxlength="300" placeholder="мокрый асфальт и огни фонарей">
+      <p class="hint" id="mediaHint">Снимок разбирается в браузере по яркости и цвету и никуда не отправляется.</p>
+    </details>
+
+    <label for="localPick">Включить мою музыку</label>
+    <select id="localPick" aria-label="Мой трек"><option value="">— не выбрано —</option></select>
+
+    <button id="go" class="primary" type="button">Собрать волну</button>
+    <p id="err" class="err" role="alert"></p>
+
+    <hr class="sep">
+    <h2>Найти похожее</h2>
+    <p class="sub">От любого трека из каталога или вашей библиотеки.</p>
+    <label for="seed">Трек</label>
+    <select id="seed" aria-label="Исходный трек"></select>
+    <label for="adjust">Что изменить (по желанию)</label>
+    <input type="text" id="adjust" maxlength="200" placeholder="но спокойнее, без слов">
+    <div class="chips" id="adjChips"></div>
+    <button id="simBtn" class="primary" type="button">Найти похожее</button>
+    <p id="simErr" class="err" role="alert"></p>
+  </div>
+
+  <div>
+    <div class="panel empty" id="empty"><b>Здесь появится ваша волна</b>Опишите момент слева или найдите похожее на любимый трек — каждый выбор будет с объяснением.</div>
+    <div class="panel" id="res" hidden aria-labelledby="h-res">
+      <h2 id="h-res" class="sub" style="margin:0 0 10px">Ваша волна</h2>
+      <div class="cover">
+        <img id="cover" alt="Обложка волны">
+        <div>
+          <input type="text" id="wname" maxlength="120" aria-label="Название волны">
+          <p class="sub" id="summary"></p>
+          <button id="save" type="button">💾 Сохранить волну</button>
+          <p id="saveMsg" class="hint" aria-live="polite"></p>
+        </div>
+      </div>
+      <ol class="cardlist" id="tracks"></ol>
+
+      <h3>Докрутить в диалоге</h3>
+      <div class="chips" id="quick"></div>
+      <div id="chat" aria-live="polite"></div>
+      <div class="row"><input type="text" id="msg" maxlength="300" placeholder="Похожее по звучанию, но спокойнее · убери 1 · почему 2? · сохрани" aria-label="Сообщение ассистенту"><button id="send" type="button">Отправить</button></div>
+      <p class="hint" id="engine"></p>
+      <details><summary>Что сделал ассистент</summary><ol class="trace" id="trace"></ol></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ МОЯ МУЗЫКА ============ -->
+<section id="tab-mine" hidden>
+  <div class="panel">
+    <h2>Моя музыка</h2>
+    <p class="sub">Ваши треки рядом с каталогом: ассистент учитывает их в волнах и может искать похожее. Файлы остаются в вашем браузере — на сервер уходят только название, исполнитель и жанр.</p>
+    <div id="drop">Перетащите аудио сюда (mp3, flac, wav, m4a, ogg, aac)<br><br><input type="file" id="audio" multiple accept="audio/*,.mp3,.flac,.wav,.m4a,.ogg,.aac" aria-label="Выбрать аудиофайлы"></div>
+    <p id="libErr" class="err" role="alert"></p>
+    <ul class="cardlist" id="lib"></ul>
+  </div>
+</section>
+
+<!-- ============ КАТАЛОГ ============ -->
+<section id="tab-catalog" hidden>
+  <div class="panel">
+    <h2>Каталог</h2>
+    <p class="sub">Условный каталог для концепта: у каждого трека есть жанр, настроение, энергия, темп, ситуация, вайб и погода. В продукте подборка строилась бы по каталогу Яндекс Музыки и подписке пользователя.</p>
+    <div class="filters"><select id="fGenre" aria-label="Жанр"><option value="">Все жанры</option></select><input type="text" id="fText" placeholder="Поиск по названию, исполнителю, настроению" aria-label="Поиск"></div>
+    <ul class="cardlist" id="cat"></ul>
+  </div>
+</section>
+
+<!-- ============ СОХРАНЁННОЕ ============ -->
+<section id="tab-saved" hidden>
+  <div class="panel saved"><h2>Сохранённое</h2><p class="sub">Волны и подборки остаются после перезапуска.</p><ul class="cardlist" id="saved"></ul></div>
+</section>
+
+<!-- ============ КАК ЭТО РАБОТАЕТ ============ -->
+<section id="tab-how" hidden>
+  <div class="panel">
+    <h2>Как это работает</h2>
+    <p class="sub">Ассистент — это цепочка небольших агентов. Каждый делает одну работу и передаёт результат дальше; шаги видны в разделе «Что сделал ассистент».</p>
+    <h3>Волна по описанию момента</h3>
+    <div class="flow"><div><b>ContextAgent</b>слова, погода, фото → понятные признаки</div><i>→</i><div><b>PickerAgent</b>оценивает каталог и «Мою музыку»</div><i>→</i><div><b>ExplainerAgent</b>пишет «почему этот трек»</div><i>→</i><div><b>CoverAgent</b>рисует обложку</div></div>
+    <h3>Найти похожее</h3>
+    <div class="flow"><div><b>SeedAgent</b>разбирает исходный трек</div><i>→</i><div><b>ContextAgent</b>понимает «но спокойнее, без слов»</div><i>→</i><div><b>SimilarityAgent</b>сравнивает жанр, настроение, энергию, темп</div><i>→</i><div><b>ExplainerAgent</b>чем похож</div><i>→</i><div><b>CoverAgent</b></div></div>
+    <h3>Диалог</h3>
+    <div class="flow"><div><b>DialogAgent</b>понимает реплику: «убери 1», «ещё в таком же вайбе», «почему 2?», «сохрани»</div><i>→</i><div>перезапускает нужную цепочку с новыми условиями</div></div>
+    <h3>Что сейчас включено</h3>
+    <div class="agents" id="modes"></div>
+    <div class="agents">
+      <div><b>Где здесь ИИ</b><p>По умолчанию реплики разбирают правила и словари. Любая OpenAI-совместимая модель (бесплатно: Ollama на своём компьютере или Gemini) включает свободный диалог и описание сцены на фото.</p></div>
+      <div><b>Фото и видео</b><p>Без модели: яркость, тёплость и насыщенность (для видео — три кадра). С моделью: она описывает сцену и настроение.</p></div>
+      <div><b>Моя музыка</b><p>Звук не покидает браузер (IndexedDB). Темп и энергию оцениваются по самому звуку, жанр берётся из тегов mp3; всё можно поправить вручную.</p></div>
+      <div><b>Что условно</b><p>Каталог демонстрационный, без аудио. Погода: Open-Meteo, а при ключе Яндекс Погоды — он. Интеграции с каталогом и подпиской Яндекс Музыки нет.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<div id="bar" hidden><span id="now"></span><audio id="player" controls></audio></div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const ENERGY = {1: "очень спокойно", 2: "спокойно", 3: "ровно", 4: "бодро", 5: "энергично"};
+let appState = {}, wave = null, mediaKeywords = [], mediaDesc = "", lib = [], catalog = [], genres = [], moods = [];
+const have = new Set(), urls = {}, mem = {};   // id своих треков, для которых звук есть в браузере
+
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e[k] = v; else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v);
+  }
+  kids.flat().forEach(c => c != null && e.append(c.nodeType ? c : document.createTextNode(c)));
+  return e;
+}
+function say(el, text) { el.textContent = text || ""; }
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const d = await r.json().catch(() => ({error: "Ответ сервера не распознан."}));
+  if (!r.ok) throw new Error(d.error || "Ошибка запроса.");
+  return d;
+}
+
+// ---------- вкладки ----------
+function showTab(name) {
+  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
+  ["wave", "mine", "catalog", "saved", "how"].forEach(t => $("tab-" + t).hidden = t !== name);
+  $("hero").hidden = name !== "wave";
+}
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+
+// ---------- IndexedDB: звук своих треков остаётся в браузере ----------
+let dbp = null;
+const idb = () => dbp || (dbp = new Promise((ok, no) => {
+  if (!window.indexedDB) return no(new Error("IndexedDB недоступна"));
+  const r = indexedDB.open("musicmai", 1);
+  r.onupgradeneeded = () => r.result.createObjectStore("audio");
+  r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+}));
+async function idbRun(mode, fn) {
+  const db = await idb();
+  return new Promise((ok, no) => { const tx = db.transaction("audio", mode); const rq = fn(tx.objectStore("audio")); tx.oncomplete = () => ok(rq && rq.result); tx.onerror = () => no(tx.error); });
+}
+async function loadHave() { try { (await idbRun("readonly", s => s.getAllKeys())).forEach(k => have.add(k)); } catch (e) {} Object.keys(mem).forEach(k => have.add(k)); }
+async function keepBlob(id, file) {
+  try { await idbRun("readwrite", s => s.put(file, id)); } catch (e) { mem[id] = file; }
+  have.add(id);
+}
+async function dropBlob(id) { try { await idbRun("readwrite", s => s.delete(id)); } catch (e) {} delete mem[id]; if (urls[id]) { URL.revokeObjectURL(urls[id]); delete urls[id]; } have.delete(id); }
+async function play(id, title) {
+  try {
+    if (!urls[id]) { const f = mem[id] || await idbRun("readonly", s => s.get(id)); if (!f) return; urls[id] = URL.createObjectURL(f); }
+    const a = $("player"); a.src = urls[id]; $("bar").hidden = false; say($("now"), "▶ " + title); await a.play();
+  } catch (e) { say($("now"), "Не удалось воспроизвести: " + e.message); }
+}
+
+// ---------- признаки изображения ----------
+function featuresFromPixels(data) {
+  let n = 0, br = 0, sat = 0, warm = 0;
+  for (let i = 0; i + 3 < data.length; i += 4) {
+    const r = data[i], g = data[i + 1], b = data[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    br += (0.299 * r + 0.587 * g + 0.114 * b) / 255; sat += mx === 0 ? 0 : (mx - mn) / mx; warm += (r - b) / 255; n++;
+  }
+  return n ? {brightness: br / n, saturation: sat / n, warmth: warm / n} : {brightness: 0.5, saturation: 0.3, warmth: 0};
+}
+function analyseCanvas(src) {
+  const c = document.createElement("canvas"); c.width = 64; c.height = 64;
+  const ctx = c.getContext("2d", {willReadFrequently: true}); ctx.drawImage(src, 0, 0, 64, 64);
+  return featuresFromPixels(ctx.getImageData(0, 0, 64, 64).data);
+}
+function preview(src, w, h2) {
+  const c = document.createElement("canvas"), k = Math.min(1, 320 / w);
+  c.width = Math.round(w * k); c.height = Math.round(h2 * k); c.getContext("2d").drawImage(src, 0, 0, c.width, c.height);
+  c.setAttribute("role", "img"); c.setAttribute("aria-label", "Предпросмотр выбранного фото или кадра"); return c;
+}
+function thumbB64(src, w, hh) {
+  const k = Math.min(1, 512 / Math.max(w, hh)), c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(hh * k));
+  c.getContext("2d").drawImage(src, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.8).split(",")[1];
+}
+function avgFeatures(list) {
+  const s = {brightness: 0, saturation: 0, warmth: 0};
+  list.forEach(f => { for (const k in s) s[k] += f[k] / list.length; });
+  return s;
+}
+function seekTo(v, t) {
+  return new Promise((ok, no) => { const g = setTimeout(ok, 3000); v.onseeked = () => { clearTimeout(g); ok(); }; v.onerror = () => { clearTimeout(g); no(new Error("Не удалось взять кадр из видео.")); }; v.currentTime = t; });
+}
+async function handleMedia(file) {
+  const out = $("mediaOut"); out.textContent = ""; mediaKeywords = []; mediaDesc = "";
+  if (!file) return;
+  const url = URL.createObjectURL(file), isVideo = file.type.startsWith("video/");
+  try {
+    let src, w, hh, feats;
+    if (isVideo) {
+      const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.src = url;
+      await new Promise((ok, no) => { v.onloadedmetadata = ok; v.onerror = () => no(new Error("Не удалось прочитать видео.")); });
+      const d = v.duration || 2, fs = [];
+      for (const k of [0.15, 0.5, 0.85]) { await seekTo(v, d * k); fs.push(analyseCanvas(v)); }
+      await seekTo(v, d * 0.5); feats = avgFeatures(fs); src = v; w = v.videoWidth; hh = v.videoHeight;
+    } else if (file.type.startsWith("image/")) {
+      const im = new Image(); im.src = url;
+      await new Promise((ok, no) => { im.onload = ok; im.onerror = () => no(new Error("Не удалось прочитать изображение.")); });
+      src = im; w = im.naturalWidth; hh = im.naturalHeight; feats = analyseCanvas(src);
+    } else throw new Error("Нужен файл изображения или видео.");
+    const body = {features: feats};
+    if (appState.vision) body.image = {mime: "image/jpeg", b64: thumbB64(src, w, hh)};
+    const res = await api("/api/media", body);
+    mediaKeywords = res.keywords; mediaDesc = res.description;
+    out.append(preview(src, w, hh),
+      h("p", {class: "hint"}, (res.source === "model" ? "Сцену описала модель: " : isVideo ? "По трём кадрам видео, по цвету: " : "По цвету: ") + res.description),
+      res.note ? h("p", {class: "hint"}, res.note) : null,
+      h("div", {class: "chips"}, res.keywords.map(k => h("span", {class: "chip"}, k))));
+  } catch (e) { say(out, e.message); } finally { URL.revokeObjectURL(url); }
+}
+$("media").onchange = e => handleMedia(e.target.files[0]);
+
+// ---------- погода ----------
+function applyWeather(d) {
+  $("weather").value = d.weather;
+  say($("weatherInfo"), `${d.place}: ${d.weather}${d.temperature != null ? ", " + Math.round(d.temperature) + "°C" : ""}`);
+}
+$("geo").onclick = () => {
+  if (!navigator.geolocation) return say($("weatherInfo"), "Геолокация недоступна: введите город или выберите погоду.");
+  say($("weatherInfo"), "Определяю местоположение…");
+  navigator.geolocation.getCurrentPosition(async p => {
+    try { applyWeather(await api("/api/weather", {lat: p.coords.latitude, lon: p.coords.longitude})); } catch (e) { say($("weatherInfo"), e.message); }
+  }, () => say($("weatherInfo"), "Нет доступа к геолокации: введите город или выберите погоду."), {timeout: 10000});
+};
+$("cityBtn").onclick = async () => {
+  say($("weatherInfo"), "Ищу погоду…");
+  try { applyWeather(await api("/api/weather", {city: $("city").value})); } catch (e) { say($("weatherInfo"), e.message); }
+};
+
+// ---------- моя волна по погоде ----------
+let lastWeather = "", watchTimer = null;
+const WATCH_MS = Number(new URLSearchParams(location.search).get("watch_ms")) || 600000;
+function weatherNow() {
+  const city = $("city").value.trim();
+  if (city) return api("/api/weather", {city});
+  return new Promise((ok, no) => {
+    if (!navigator.geolocation) return no(new Error("Геолокация недоступна: введите город в блоке «Погода» и нажмите кнопку ещё раз."));
+    navigator.geolocation.getCurrentPosition(async p => { try { ok(await api("/api/weather", {lat: p.coords.latitude, lon: p.coords.longitude})); } catch (e) { no(e); } },
+      () => no(new Error("Нет доступа к геолокации: введите город в блоке «Погода» и нажмите кнопку ещё раз.")), {timeout: 10000});
+  });
+}
+async function weatherWave() {
+  say($("wwInfo"), "Определяю погоду…"); $("weatherBanner").hidden = true;
+  try {
+    const d = await weatherNow(); applyWeather(d); lastWeather = d.weather;
+    const t = d.temperature != null ? `, ${Math.round(d.temperature)}°C` : "";
+    openWave(await api("/api/wave", {...params(), weather: d.weather, wave_name: `Моя волна по погоде · ${d.weather}${t}`}), true);
+    say($("wwInfo"), `Погода: ${d.weather}${t} (${d.source}). Волна собрана под неё.`);
+  } catch (e) { say($("wwInfo"), e.message); }
+}
+async function checkWeather() {
+  try {
+    const d = await weatherNow();
+    if (lastWeather && d.weather !== lastWeather) { say($("wbText"), `Погода изменилась: ${lastWeather} → ${d.weather}.`); $("weatherBanner").hidden = false; }
+    else if (!lastWeather) lastWeather = d.weather;
+  } catch (e) { /* без сети просто пропускаем проверку */ }
+}
+$("weatherWave").onclick = weatherWave; $("wbBtn").onclick = weatherWave;
+$("watch").onchange = e => {
+  clearInterval(watchTimer);
+  if (e.target.checked) { watchTimer = setInterval(checkWeather, WATCH_MS); say($("wwInfo"), "Слежу за погодой: сообщу, если она изменится (вкладка должна быть открыта)."); checkWeather(); }
+  else say($("wwInfo"), "");
+};
+
+// ---------- моя музыка ----------
+function b64(buf) { let s = ""; const a = new Uint8Array(buf); for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode.apply(null, a.subarray(i, i + 8192)); return btoa(s); }
+// Оценка темпа и энергии по самому звуку (Web Audio API, всё в браузере). Приблизительно!
+async function analyseAudio(file) {
+  const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return null;
+  const ctx = new Ctx();
+  try {
+    const raw = await file.arrayBuffer();
+    const a = await ctx.decodeAudioData(raw.byteLength > 30e6 ? raw.slice(0, 30e6) : raw);
+    const sr = a.sampleRate, n = Math.min(a.length, sr * 45), x = a.getChannelData(0), hop = 512, frames = Math.floor(n / hop);
+    if (frames < 100) return null;
+    const env = new Float32Array(frames); let sum = 0;
+    for (let i = 0; i < frames; i++) { let q = 0; for (let j = i * hop; j < (i + 1) * hop; j++) q += x[j] * x[j]; env[i] = Math.sqrt(q / hop); sum += q; }
+    const db = 20 * Math.log10(Math.sqrt(sum / (frames * hop)) || 1e-6);
+    const onset = new Float32Array(frames); for (let i = 1; i < frames; i++) onset[i] = Math.max(0, env[i] - env[i - 1]);
+    const fps = sr / hop; let best = 0, bestLag = 0;
+    for (let lag = Math.floor(fps * 60 / 180); lag <= Math.ceil(fps * 60 / 70); lag++) {
+      let c = 0; for (let i = lag; i < frames; i++) c += onset[i] * onset[i - lag];
+      c /= (frames - lag); if (c > best) { best = c; bestLag = lag; }
+    }
+    if (!bestLag) return null;
+    const bpm = 60 * fps / bestLag, loud = Math.min(1, Math.max(0, (db + 36) / 24)), tn = Math.min(1, Math.max(0, (bpm - 70) / 90));
+    return {tempo: Math.round(bpm), energy: 1 + Math.round((0.55 * loud + 0.45 * tn) * 4)};
+  } catch (e) { return null; } finally { ctx.close(); }
+}
+async function addAudio(files) {
+  const list = [...files].filter(f => /\.(mp3|flac|wav|m4a|ogg|aac)$/i.test(f.name));
+  if (!list.length) return say($("libErr"), "Выберите аудиофайлы: mp3, flac, wav, m4a, ogg или aac.");
+  const payload = [];
+  for (const f of list) payload.push({name: f.name, size: f.size, head: b64(await f.slice(0, 65536).arrayBuffer()),
+    tail: f.size >= 128 ? b64(await f.slice(f.size - 128).arrayBuffer()) : ""});
+  try {
+    const res = await api("/api/library", {files: payload});
+    const added = [];
+    for (const f of list) { const t = res.library.find(x => x.file === f.name && x.size === f.size); if (t) { await keepBlob(t.id, f); added.push([t, f]); } }
+    say($("libErr"), ""); setLib(res.library);
+    for (const [t, f] of added) {   // темп и энергия по звуку, в фоне
+      analyseAudio(f).then(r => r && api("/api/library/update", {id: t.id, tempo: r.tempo, ...(t.energy ? {} : {energy: r.energy}), analysed: true}))
+        .then(u => u && setLib(u.library)).catch(() => {});
+    }
+  } catch (e) { say($("libErr"), e.message); }
+}
+function setLib(items) { lib = items; renderLib(); fillSeed(); fillLocalPick(); }
+function opt(v, label, sel) { return h("option", {value: v, selected: sel ? true : false}, label); }
+function renderLib() {
+  const ul = $("lib"); ul.textContent = "";
+  if (!lib.length) ul.append(h("li", {class: "hint"}, "Пока пусто. Добавьте свои треки — и они появятся в волнах и поиске похожего."));
+  lib.forEach(t => {
+    const upd = async () => {
+      try { lib = (await api("/api/library/update", {id: t.id, genre: g.value, mood: m.value, energy: e.value})).library; fillSeed(); }
+      catch (err) { say($("libErr"), err.message); }
+    };
+    const g = h("select", {"aria-label": "Жанр", onchange: upd}, opt("", "жанр — не указан", !t.genre), genres.map(x => opt(x, x, t.genre === x)));
+    const m = h("select", {"aria-label": "Настроение", onchange: upd}, opt("", "настроение — не указано", !(t.moods || []).length), moods.map(x => opt(x, x, (t.moods || [])[0] === x)));
+    const e = h("select", {"aria-label": "Энергия", onchange: upd}, opt("", "энергия — не указана", !t.energy), [1, 2, 3, 4, 5].map(x => opt(x, `${x} — ${ENERGY[x]}`, t.energy === x)));
+    const ok = have.has(t.id);
+    ul.append(h("li", {class: "item"},
+      ok ? h("button", {class: "pl", type: "button", "aria-label": "Играть " + t.title, onclick: () => play(t.id, `${t.artist} — ${t.title}`)}, "▶") : h("div", {class: "n", title: "Файла нет в этом браузере"}, "♪"),
+      h("div", {}, h("div", {class: "t"}, t.title), h("div", {class: "a"}, t.artist + (t.tempo ? ` · ≈${t.tempo} уд/мин${t.analysed ? " (оценка по звуку)" : ""}` : "") + (ok ? "" : " · добавьте файл снова, чтобы слушать")),),
+      h("div", {class: "acts"}, h("button", {class: "small", type: "button", onclick: () => similarTo(t.id, "")}, "Найти похожее"),
+        h("button", {class: "small", type: "button", "aria-label": "Убрать " + t.title, onclick: async () => { await dropBlob(t.id); setLib((await api("/api/library/remove", {id: t.id})).library); }}, "✕")),
+      h("div", {class: "tune"}, g, m, e)));
+  });
+}
+$("audio").onchange = e => addAudio(e.target.files);
+const drop = $("drop");
+drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); addAudio(e.dataTransfer.files); };
+
+function fillLocalPick() {
+  const s = $("localPick"), cur = s.value; s.textContent = ""; s.append(opt("", "— не выбрано —"));
+  lib.forEach(t => s.append(opt(t.title, `${t.artist} — ${t.title}`, t.title === cur)));
+}
+function fillSeed() {
+  const s = $("seed"), cur = s.value; s.textContent = "";
+  if (lib.length) s.append(h("optgroup", {label: "Моя музыка"}, lib.map(t => opt(t.id, `${t.artist} — ${t.title}`, t.id === cur))));
+  s.append(h("optgroup", {label: "Каталог"}, catalog.map(t => opt(t.id, `${t.artist} — ${t.title}`, t.id === cur))));
+}
+
+// ---------- каталог ----------
+function chipsFor(t) {
+  const c = [];
+  if (t.genre) c.push(t.genre);
+  if (t.energy) c.push(ENERGY[t.energy]);
+  if (t.tempo) c.push(t.tempo + " уд/мин");
+  return c.map(x => h("span", {class: "chip"}, x));
+}
+function renderCatalog() {
+  const g = $("fGenre").value, q = $("fText").value.trim().toLowerCase(), ul = $("cat"); ul.textContent = "";
+  const list = catalog.filter(t => (!g || t.genre === g) && (!q || [t.title, t.artist, t.genre, ...t.moods, ...t.contexts, ...t.vibes].join(" ").toLowerCase().includes(q)));
+  if (!list.length) ul.append(h("li", {class: "hint"}, "Ничего не найдено."));
+  list.forEach(t => ul.append(h("li", {class: "item"}, h("div", {class: "n"}, "♪"),
+    h("div", {}, h("div", {class: "t"}, t.title), h("div", {class: "a"}, t.artist), h("div", {class: "chips"}, chipsFor(t), t.moods.slice(0, 3).map(x => h("span", {class: "chip"}, x)), t.weather.slice(0, 2).map(x => h("span", {class: "chip"}, x)))),
+    h("div", {class: "acts"}, h("button", {class: "small", type: "button", onclick: () => similarTo(t.id, "")}, "Найти похожее")))));
+}
+$("fGenre").onchange = renderCatalog; $("fText").oninput = renderCatalog;
+
+// ---------- волна ----------
+function params() {
+  return {query: $("q").value, weather: $("weather").value, local_hint: $("localPick").value,
+          media_hint: $("mediaText").value || mediaDesc, media_keywords: mediaKeywords};
+}
+function renderWave() {
+  $("empty").hidden = true; $("res").hidden = false;
+  $("cover").src = "/api/cover?f=" + encodeURIComponent(wave.cover_file.split("/").pop()) + "&t=" + Date.now();
+  $("wname").value = wave.wave_name; say($("summary"), wave.summary);
+  const ol = $("tracks"); ol.textContent = "";
+  if (!wave.tracks.length) ol.append(h("li", {class: "hint"}, "Подборка пуста — напишите ассистенту, что добавить, или соберите волну заново."));
+  wave.tracks.forEach((t, i) => {
+    const ok = t.local && have.has(t.id);
+    ol.append(h("li", {class: "item"},
+      ok ? h("button", {class: "pl", type: "button", "aria-label": "Играть " + t.title, onclick: () => play(t.id, `${t.artist} — ${t.title}`)}, "▶") : h("div", {class: "n"}, i + 1),
+      h("div", {}, h("div", {class: "t"}, t.title, t.local ? h("span", {class: "chip mine", style: "margin-left:8px"}, "моя музыка") : null),
+        h("div", {class: "a"}, t.artist + (t.match ? ` · похоже на ${t.match}%` : "")),
+        h("div", {class: "chips"}, chipsFor(t)),
+        h("div", {class: "why"}, h("b", {}, "Почему: "), t.why)),
+      h("div", {class: "acts"}, h("button", {class: "small", type: "button", onclick: () => similarTo(t.id, "")}, "Похожее"),
+        h("button", {class: "small", type: "button", "aria-label": "Убрать " + t.title, onclick: () => removeTrack(t)}, "✕"))));
+  });
+  const tr = $("trace"); tr.textContent = "";
+  (wave.agents_trace || []).forEach(s => { const k = s.indexOf(":"); tr.append(h("li", {}, h("b", {}, s.slice(0, k + 1)), s.slice(k + 1))); });
+  $("save").disabled = !wave.tracks.length;
+}
+function openWave(w, clearChat) {
+  wave = w; if (clearChat) { $("chat").textContent = ""; say($("saveMsg"), ""); }
+  showTab("wave"); renderWave(); $("res").scrollIntoView({behavior: "smooth"});
+}
+async function similarTo(id, adjust) {
+  say($("simErr"), ""); say($("err"), "");
+  try { openWave(await api("/api/similar", {seed_id: id, adjust}), true); $("seed").value = id; }
+  catch (e) { say($("simErr"), e.message); showTab("wave"); }
+}
+async function rerun(extra) {
+  return api("/api/wave", {...wave.wave_params, wave_name: wave.wave_name, cover_file: wave.cover_file, exclude_ids: wave.exclude_ids,
+    limit: wave.limit, refinements: wave.refinements, media_keywords: wave.keywords, ...extra});
+}
+async function removeTrack(t) {
+  const ex = [...new Set([...(wave.exclude_ids || []), t.id])], left = wave.tracks.length - 1;
+  if (left < 1) { wave.tracks = []; wave.exclude_ids = ex; return renderWave(); }
+  try { wave = await rerun({exclude_ids: ex, limit: left}); renderWave(); } catch (e) { say($("err"), e.message); }
+}
+$("go").onclick = async () => {
+  say($("err"), ""); $("go").disabled = true;
+  try { openWave(await api("/api/wave", params()), true); } catch (e) { say($("err"), e.message); } finally { $("go").disabled = false; }
+};
+$("simBtn").onclick = () => { if ($("seed").value) similarTo($("seed").value, $("adjust").value); else say($("simErr"), "Выберите трек."); };
+$("wname").onchange = async () => {
+  if (!wave) return;
+  try { wave = await rerun({wave_name: $("wname").value, limit: Math.max(1, wave.tracks.length)}); renderWave(); } catch (e) { say($("err"), e.message); }
+};
+const EXAMPLES = ["Еду ночью домой под дождём, нужен спокойный ровный ритм", "Учусь, нужен фокус, без слов", "Утренняя пробежка, хочется бодрости"];
+EXAMPLES.forEach(x => $("examples").append(h("button", {class: "chip", type: "button", onclick: () => { $("q").value = x; $("q").focus(); }}, x)));
+["но спокойнее", "но бодрее", "без слов", "на русском"].forEach(x => $("adjChips").append(h("button", {class: "chip", type: "button", onclick: () => { $("adjust").value = x; }}, x)));
+
+// ---------- диалог ----------
+function bubble(cls, text) { $("chat").append(h("div", {class: "msg " + cls}, text)); $("chat").scrollTop = 1e9; }
+async function sendChat(text) {
+  const m = (text || $("msg").value).trim(); if (!m || !wave) return;
+  bubble("me", m); $("msg").value = ""; $("send").disabled = true;
+  try {
+    const r = await api("/api/chat", {wave, message: m}); wave = r.wave; renderWave(); bubble("bot", r.reply);
+    if (r.action === "save") await saveWave();
+  } catch (e) { bubble("bot", e.message); } finally { $("send").disabled = false; }
+}
+$("send").onclick = () => sendChat(); $("msg").onkeydown = e => { if (e.key === "Enter") sendChat(); };
+["Похожее по звучанию, но спокойнее", "Бодрее", "Добавь ещё в таком же вайбе", "Убери 1", "Почему 1?", "Сохрани"].forEach(x => $("quick").append(h("button", {class: "chip", type: "button", onclick: () => sendChat(x)}, x)));
+
+// ---------- сохранённое ----------
+function renderSaved(items) {
+  const ul = $("saved"); ul.textContent = "";
+  if (!items.length) ul.append(h("li", {class: "hint"}, "Пока ничего не сохранено."));
+  items.slice().reverse().forEach(r => ul.append(h("li", {class: "item"},
+    h("img", {class: "thumb", alt: "", src: "/api/cover?f=" + encodeURIComponent((r.cover_file || "").split("/").pop())}),
+    h("div", {}, h("div", {class: "t"}, r.wave_name), h("div", {class: "a"}, `${r.tracks.length} тр. · ${(r.created_at || "").replace("T", " ")}`)),
+    h("div", {class: "acts"}, h("button", {class: "small", type: "button", onclick: () => openSaved(r)}, "Открыть")))));
+}
+async function openSaved(r) {
+  if (r.catalog_version === 2) return openWave({agents_trace: [], keywords: [], exclude_ids: [], refinements: [], limit: r.tracks.length, ...r}, true);
+  // Волна сохранена в прежней версии: id её треков относились к старому каталогу, поэтому подбираем заново по тем же условиям
+  const p = {...(r.wave_params || {})};
+  if (!(p.query || p.weather || p.local_hint || p.media_hint)) p.query = r.wave_name;
+  try {
+    openWave(await api("/api/wave", {...p, wave_name: r.wave_name, media_keywords: r.keywords || [], limit: Math.max(1, (r.tracks || []).length)}), true);
+    bubble("bot", "Эта волна была сохранена в прежней версии каталога, поэтому я подобрал её заново по тем же условиям. Сама сохранённая запись не изменена.");
+  } catch (e) { say($("err"), e.message); }
+}
+async function saveWave() {
+  try { renderSaved((await api("/api/save", {wave})).saved); say($("saveMsg"), "Сохранено — волна останется после перезапуска."); }
+  catch (e) { say($("saveMsg"), e.message); }
+}
+$("save").onclick = saveWave;
+
+// ---------- старт ----------
+(async () => {
+  try {
+    const [s, c] = await Promise.all([api("/api/state"), api("/api/catalog")]);
+    catalog = c.tracks; genres = c.genres; moods = [...new Set(catalog.flatMap(t => t.moods))].sort();
+    $("fGenre").append(genres.map(g => opt(g, g)));
+    appState = s;
+    $("modes").append(
+      h("div", {}, h("b", {}, "Диалог"), h("p", {}, s.llm ? `Языковая модель: ${s.llm_label}.` : "Встроенные правила (модель не подключена).")),
+      h("div", {}, h("b", {}, "Фото и видео"), h("p", {}, s.vision ? "Сцену описывает модель; кадр уходит только ей." : "Яркость, тёплость и насыщенность кадра; объекты не распознаются.")),
+      h("div", {}, h("b", {}, "Погода"), h("p", {}, s.weather_source)));
+    if (s.vision) say($("mediaHint"), "Кадр уменьшается и отправляется подключённой модели (на этом компьютере, если это Ollama).");
+    await loadHave(); setLib(s.library); renderSaved(s.saved); renderCatalog();
+    say($("engine"), s.llm ? "Ассистент отвечает с помощью языковой модели." : "Ассистент понимает команды по встроенным правилам; с ключом языковой модели ответы становятся свободнее.");
+  } catch (e) { say($("err"), "Не удалось связаться с сервером."); }
+})();
+</script>
+</body>
+</html>
