@@ -1,0 +1,8 @@
+Server: Microsoft Learn MCP Server | https://learn.microsoft.com/api/mcp
+Protocol: 2025-03-26
+tools/call: microsoft_docs_search
+query: Microsoft Edge DevTools IndexedDB Application tool view and refresh object store
+Result:
+View and change IndexedDB data
+https://learn.microsoft.com/microsoft-edge/devtools/storage/indexeddb#refresh-indexeddb-data
+# View and change IndexedDB data ## Refresh IndexedDB data IndexedDB values in the **Application** tool don't update in real-time. 1. To refresh the

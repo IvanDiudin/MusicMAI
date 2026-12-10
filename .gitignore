@@ -1,0 +1,20 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.env.*
+!.env.example
+my_files/*
+!my_files/.gitkeep
+
+# Local user data and generated covers
+/data/my_library.json
+/data/saved_playlists.json
+/data/music_profile.json
+/covers/
+*.bak
+*.tmp
+.venv/
+# The semantic model exceeds GitHub's regular file limit.
+assets/e5.onnx
+.fma-cache/

@@ -1,0 +1,278 @@
+[
+  {
+    "id": "i-walk-with-ghosts",
+    "title": "I Walk With Ghosts",
+    "artist": "Scott Buckley",
+    "page": "https://www.scottbuckley.com.au/library/i-walk-with-ghosts/",
+    "audio": "https://www.scottbuckley.com.au/library/wp-content/uploads/2021/04/sb_iwalkwithghosts.mp3",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "Scott Buckley Music Library",
+    "tags": [
+      "ambient",
+      "melancholy",
+      "calm",
+      "orchestral",
+      "night"
+    ],
+    "sample_at": 75
+  },
+  {
+    "id": "signal-to-noise",
+    "title": "Signal to Noise",
+    "artist": "Scott Buckley",
+    "page": "https://www.scottbuckley.com.au/library/signal-to-noise/",
+    "audio": "https://www.scottbuckley.com.au/library/wp-content/uploads/2020/04/sb_signaltonoise.mp3",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "Scott Buckley Music Library",
+    "tags": [
+      "dark",
+      "melancholy",
+      "ambient",
+      "piano",
+      "orchestral",
+      "night"
+    ],
+    "sample_at": 65
+  },
+  {
+    "id": "undertow",
+    "title": "Undertow",
+    "artist": "Scott Buckley",
+    "page": "https://www.scottbuckley.com.au/library/undertow/",
+    "audio": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/12/sb_undertow.mp3",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "Scott Buckley Music Library",
+    "tags": [
+      "dark",
+      "melancholy",
+      "calm",
+      "piano",
+      "ambient"
+    ],
+    "sample_at": 62
+  },
+  {
+    "id": "the-long-dark",
+    "title": "The Long Dark",
+    "artist": "Scott Buckley",
+    "page": "https://www.scottbuckley.com.au/library/the-long-dark/",
+    "audio": "https://www.scottbuckley.com.au/library/wp-content/uploads/2023/01/TheLongDark.mp3",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "Scott Buckley Music Library",
+    "tags": [
+      "dark",
+      "cold",
+      "ambient",
+      "orchestral",
+      "night"
+    ],
+    "sample_at": 85
+  },
+  {
+    "id": "hiraeth",
+    "title": "Hiraeth",
+    "artist": "Scott Buckley",
+    "page": "https://www.scottbuckley.com.au/library/hiraeth/",
+    "audio": "https://www.scottbuckley.com.au/library/wp-content/uploads/2020/06/sb_hiraeth.mp3",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "Scott Buckley Music Library",
+    "tags": [
+      "melancholy",
+      "ambient",
+      "orchestral",
+      "calm"
+    ],
+    "sample_at": 70
+  },
+  {
+    "id": "machina",
+    "title": "Machina",
+    "artist": "Scott Buckley",
+    "page": "https://www.scottbuckley.com.au/library/machina/",
+    "audio": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/12/sb_machina.mp3",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "Scott Buckley Music Library",
+    "tags": [
+      "dark",
+      "electronic",
+      "energetic"
+    ],
+    "sample_at": 57
+  },
+  {
+    "id": "emergent",
+    "title": "Emergent",
+    "artist": "Scott Buckley",
+    "page": "https://www.scottbuckley.com.au/library/emergent/",
+    "audio": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/11/sb_emergent.mp3",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "Scott Buckley Music Library",
+    "tags": [
+      "ambient",
+      "calm",
+      "electronic"
+    ],
+    "sample_at": 55
+  },
+  {
+    "id": "tears-in-rain",
+    "title": "Tears in Rain",
+    "artist": "Scott Buckley",
+    "page": "https://www.scottbuckley.com.au/library/tears-in-rain/",
+    "audio": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/07/sb_tearsinrain.mp3",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "Scott Buckley Music Library",
+    "tags": [
+      "melancholy",
+      "ambient",
+      "electronic",
+      "night"
+    ],
+    "sample_at": 65
+  },
+  {
+    "id": "the-miracle-of-flight",
+    "title": "The Miracle of Flight",
+    "artist": "Scott Buckley",
+    "page": "https://www.scottbuckley.com.au/library/the-miracle-of-flight/",
+    "audio": "https://www.scottbuckley.com.au/library/wp-content/uploads/2020/08/sb_themiracleofflight.mp3",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "Scott Buckley Music Library",
+    "tags": [
+      "orchestral",
+      "energetic"
+    ],
+    "sample_at": 53
+  },
+  {
+    "id": "i-dunno",
+    "title": "I dunno",
+    "artist": "grapes feat. J Lang & Morusque",
+    "page": "https://ccmixter.org/files/grapes/16626",
+    "audio": "https://ccmixter.org/content/grapes/grapes_-_I_dunno.mp3",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "ccMixter",
+    "sample_at": 18,
+    "tags": [
+      "hiphop",
+      "calm"
+    ],
+    "analyzed_from": "https://archive.org/download/grapes_-_I_dunno/grapes_-_I_dunno.mp3"
+  },
+  {
+    "id": "snowfall",
+    "title": "Snowfall",
+    "artist": "Scott Buckley",
+    "page": "https://www.scottbuckley.com.au/library/snowfall/",
+    "audio": "",
+    "analyzed_from": "https://archive.org/download/soundcloud-550533681/550533681.mp3",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "Scott Buckley Music Library",
+    "tags": [
+      "cold",
+      "calm",
+      "piano",
+      "ambient",
+      "melancholy",
+      "night"
+    ],
+    "sample_at": 36
+  },
+  {
+    "id": "darkest-child",
+    "title": "Darkest Child",
+    "artist": "Kevin MacLeod",
+    "album": "",
+    "page": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Darkest%20Child.mp3",
+    "audio": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Darkest%20Child.mp3",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "Incompetech",
+    "tags": [
+      "dark",
+      "piano",
+      "melancholy"
+    ],
+    "sample_at": 28
+  },
+  {
+    "id": "fluidscape",
+    "title": "Fluidscape",
+    "artist": "Kevin MacLeod",
+    "album": "Serenity",
+    "page": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fluidscape.mp3",
+    "audio": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fluidscape.mp3",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "Incompetech",
+    "tags": [
+      "calm",
+      "ambient",
+      "electronic"
+    ],
+    "sample_at": 67
+  },
+  {
+    "id": "sneaky-snitch",
+    "title": "Sneaky Snitch",
+    "artist": "Kevin MacLeod",
+    "album": "",
+    "page": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3",
+    "audio": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "Incompetech",
+    "tags": [
+      "energetic",
+      "orchestral"
+    ],
+    "sample_at": 40
+  },
+  {
+    "id": "floating-cities",
+    "title": "Floating Cities",
+    "artist": "Kevin MacLeod",
+    "album": "",
+    "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600018",
+    "audio": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Floating%20Cities.mp3",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "Incompetech",
+    "tags": [
+      "ambient",
+      "electronic",
+      "calm"
+    ],
+    "sample_at": 33
+  },
+  {
+    "id": "discipline",
+    "title": "Discipline",
+    "artist": "Nine Inch Nails",
+    "album": "The Slip",
+    "page": "https://freemusicarchive.org/music/Nine_Inch_Nails/The_Slip/Discipline/",
+    "audio": "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/Creative_Commons/Nine_Inch_Nails/The_Slip/Nine_Inch_Nails_-_04_-_Discipline.mp3",
+    "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/us/",
+    "source": "Free Music Archive",
+    "tags": [
+      "rock",
+      "electronic",
+      "energetic",
+      "dark"
+    ],
+    "sample_at": 45
+  },
+  {
+    "id": "echoplex",
+    "title": "Echoplex",
+    "artist": "Nine Inch Nails",
+    "album": "The Slip",
+    "page": "https://freemusicarchive.org/music/Nine_Inch_Nails/The_Slip/Echoplex/",
+    "audio": "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/Creative_Commons/Nine_Inch_Nails/The_Slip/Nine_Inch_Nails_-_05_-_Echoplex.mp3",
+    "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/us/",
+    "source": "Free Music Archive",
+    "tags": [
+      "rock",
+      "electronic",
+      "dark",
+      "melancholy"
+    ],
+    "sample_at": 47
+  }
+]
